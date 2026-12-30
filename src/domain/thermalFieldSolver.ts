@@ -69,7 +69,7 @@ export const SCENARIO_CATALOG: Record<FaultScenarioId, ScenarioMetadataSpec> = {
     badgeEn: 'POD-B CRIT · PUE 1.26',
     summaryZh: '东区一次侧冷冻水总管压差不足，CDU-03/04 换热受限，Pod B 全排 8 机柜温升超限，Pod A 维持 <31°C 隔离运行。',
     summaryEn: 'Primary chilled-water header valve throttles CDU-03 & CDU-04; Pod B rises >54C while Pod A stays <31C.',
-    focusAssetId: 'CDU-04',
+    focusAssetId: 'CDU-03',
     severity: 'CRITICAL',
   },
 }

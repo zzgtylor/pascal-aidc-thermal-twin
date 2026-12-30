@@ -112,6 +112,7 @@ class HallTelemetryFrameModel(BaseModel):
     tick: int
     source: Literal["deterministic-local", "fastapi-websocket"]
     mqttTopic: str
+    mqttConnected: bool = False
     totalItLoadMw: float
     facilityLoadMw: float
     pue: float
@@ -175,21 +176,40 @@ class MqttTelemetryPublisher:
             callback_version = getattr(mqtt_client, "CallbackAPIVersion", None)
             if callback_version is not None:
                 client = mqtt_client.Client(callback_version.VERSION2)
+
+                def on_connect(_c: object, _u: object, _f: object, reason_code: object, _p: object = None) -> None:
+                    self.connected = int(getattr(reason_code, "value", reason_code)) == 0
+
+                def on_disconnect(_c: object, _u: object, *_rest: object) -> None:
+                    self.connected = False
+
+                client.on_connect = on_connect
+                client.on_disconnect = on_disconnect
             else:
                 client = mqtt_client.Client()
+
+                def on_connect_v1(_c: object, _u: object, _f: object, rc: int) -> None:
+                    self.connected = rc == 0
+
+                def on_disconnect_v1(_c: object, _u: object, _rc: int) -> None:
+                    self.connected = False
+
+                client.on_connect = on_connect_v1
+                client.on_disconnect = on_disconnect_v1
             client.connect_async(host, port, keepalive=30)
             client.loop_start()
             self._client = client
-            self.connected = True
         except Exception:
             self._client = None
             self.connected = False
 
     def publish_json(self, topic: str, payload_json: str) -> bool:
-        if self._client is None:
+        if self._client is None or not self.connected:
             return False
         try:
-            self._client.publish(topic, payload_json, qos=0)
+            info = self._client.publish(topic, payload_json, qos=0)
+            if getattr(info, "rc", 0) != 0:
+                return False
             self.published_frames += 1
             return True
         except Exception:
@@ -566,6 +586,7 @@ class AidcTelemetryEngineState:
             tick=current_tick,
             source="fastapi-websocket",
             mqttTopic=MQTT_TELEMETRY_TOPIC,
+            mqttConnected=self.mqtt.connected,
             totalItLoadMw=total_it_mw,
             facilityLoadMw=facility_mw,
             pue=pue,

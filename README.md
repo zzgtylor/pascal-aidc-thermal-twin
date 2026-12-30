@@ -1,6 +1,10 @@
 # 1.92MW NVIDIA GB200 liquid-cooled AIDC 3D thermal and A* rover digital twin
 
-Interactive 3D WebGL digital twin of a 1.92MW NVIDIA GB200 NVL72 liquid-cooled AI data center compute hall. The application parses a 49-node architectural scene generated with `@pascal-app/cli` MCP, solves a 2D finite-difference thermal diffusion and forced-convection field on a 48 by 28 grid at 0.5m resolution, plans collision-free 8-directional A* autonomous mobile robot paths around thermal plumes, and streams 5Hz telemetry frames over FastAPI WebSockets and MQTT.
+Live interactive WebGL application: [https://zzgtylor.github.io/pascal-aidc-thermal-twin/](https://zzgtylor.github.io/pascal-aidc-thermal-twin/) | [English UI (?lang=en)](https://zzgtylor.github.io/pascal-aidc-thermal-twin/?lang=en)
+
+Interactive 3D WebGL digital twin of a 1.92MW NVIDIA GB200 NVL72 liquid-cooled AI data center compute hall. The application parses a 49-node architectural scene generated with `@pascal-app/cli` MCP, solves a 2D finite-difference thermal diffusion and forced-convection field on a 48 by 28 grid at 0.5m resolution, plans collision-free 8-directional A* autonomous mobile robot paths around thermal plumes, and streams 5Hz telemetry frames over FastAPI WebSockets and optional MQTT broker publishing.
+
+![1.92MW GB200 Liquid-Cooled AIDC Thermal Hotspot Inspection](./public/renders/aidc-hotspot.jpg)
 
 ## Author contact
 

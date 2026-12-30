@@ -95,3 +95,17 @@ def test_websocket_streams_5hz_frames_and_publishes_mqtt_topic() -> None:
 
     assert stub_mqtt.published_frames >= 2
     assert stub_mqtt.messages[0][0] == "aidc/hall01/telemetry"
+
+
+def test_unreachable_mqtt_broker_reports_disconnected_status() -> None:
+    app = create_telemetry_app(broker_url="mqtt://127.0.0.1:65530")
+    try:
+        client = TestClient(app)
+        res = client.get("/api/health")
+        assert res.status_code == 200
+        body = res.json()
+        assert body["mqttBrokerConfigured"] is True
+        assert body["mqttConnected"] is False
+        assert body["mqttPublishedFrames"] == 0
+    finally:
+        app.state.engine.mqtt.shutdown()

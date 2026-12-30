@@ -413,12 +413,16 @@ export function App() {
             <Radio className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">
               {wsStatus === 'connected'
-                ? lang === 'zh'
-                  ? 'FastAPI+MQTT 实时流'
-                  : 'FastAPI+MQTT Live'
+                ? liveWsFrame?.mqttConnected
+                  ? lang === 'zh'
+                    ? 'FastAPI+MQTT 实时流'
+                    : 'FastAPI+MQTT Live'
+                  : lang === 'zh'
+                    ? 'FastAPI 实时流 (5Hz)'
+                    : 'FastAPI WS Live (5Hz)'
                 : lang === 'zh'
-                  ? '60fps 求解器 / 流协议'
-                  : '60fps Solver / Stream'}
+                  ? '4Hz 热场求解 / 流协议'
+                  : '4Hz PDE / Stream'}
             </span>
           </button>
 
@@ -958,12 +962,16 @@ export function App() {
                   </div>
                   <div className="mt-0.5 font-mono text-sm font-semibold text-cyan-300">
                     {wsStatus === 'connected'
-                      ? lang === 'zh'
-                        ? 'Live FastAPI WebSocket + MQTT 已连接 (5Hz)'
-                        : 'Live FastAPI WebSocket + MQTT Connected (5Hz)'
+                      ? liveWsFrame?.mqttConnected
+                        ? lang === 'zh'
+                          ? 'Live FastAPI WebSocket (5Hz) · MQTT Broker 已连接'
+                          : 'Live FastAPI WebSocket (5Hz) · MQTT Broker Connected'
+                        : lang === 'zh'
+                          ? 'Live FastAPI WebSocket 已连接 (5Hz · MQTT 未配置)'
+                          : 'Live FastAPI WebSocket Connected (5Hz · No MQTT Broker)'
                       : lang === 'zh'
-                        ? '内置 60fps 确定性热场求解器 (零外部依赖)'
-                        : 'Built-in 60fps Deterministic Solver'}
+                        ? '内置 4Hz 热场求解 · 60fps WebGL (零外部依赖)'
+                        : 'Built-in 4Hz PDE Solver · 60fps WebGL'}
                   </div>
                 </div>
                 <span className="rounded-md border border-cyan-500/30 bg-cyan-950/50 px-2.5 py-1 font-mono text-[11px] text-cyan-300">

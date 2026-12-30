@@ -150,6 +150,7 @@ export interface HallTelemetryFrame {
   tick: number
   source: 'deterministic-local' | 'fastapi-websocket'
   mqttTopic: string
+  mqttConnected?: boolean
   totalItLoadMw: number
   facilityLoadMw: number
   pue: number
